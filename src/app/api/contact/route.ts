@@ -22,7 +22,7 @@ export async function POST(request: Request) {
             to: "omaryehiaelnagar@gmail.com",
             replyTo: email,
             subject: `New message from ${name}`,
-            react: `
+            html: `
         <h2>New Portfolio Message</h2>
 
         <p><strong>Name:</strong> ${name}</p>
