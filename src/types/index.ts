@@ -42,3 +42,15 @@ export interface Project {
   featured: boolean;
   accentColor?: string;
 }
+export interface SocialLink {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  id: string;
+  href: string;
+}
+
+export interface ContactForm {
+  name: string;
+  email: string;
+  message: string;
+}

@@ -1,26 +1,6 @@
-import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { socialLinks } from "@/data/socialLinks";
 
-const socialLinks = [
-  {
-    icon: GithubIcon,
-    label: "GitHub",
-    href: "https://github.com/omar-elnagar",
-    id: "footer-github",
-  },
-  {
-    icon: LinkedinIcon,
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/omar-elnagar",
-    id: "footer-linkedin",
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    href: "mailto:omar@example.com",
-    id: "footer-email",
-  },
-];
+
 
 export function Footer() {
   const year = new Date().getFullYear();

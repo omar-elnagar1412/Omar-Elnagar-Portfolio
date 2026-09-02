@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ArrowRight, Mail, Download } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { ArrowRight, Download } from "lucide-react";
+import { socialLinks } from "@/data/socialLinks";
 import Link from "next/link";
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -82,7 +82,7 @@ export function Hero() {
             <button
               id="hero-view-projects"
               onClick={() => scrollTo("projects")}
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90 transition-all duration-200 shadow-lg shadow-accent/20"
+              className="group cursor-pointer inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90 transition-all duration-200 shadow-lg shadow-accent/20"
             >
               View My Work
               <ArrowRight
@@ -95,7 +95,7 @@ export function Hero() {
             <button
               id="hero-contact"
               onClick={() => scrollTo("contact")}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-6 py-3 text-sm font-semibold text-foreground hover:border-accent/40 hover:bg-accent-muted transition-all duration-200"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface-elevated px-6 py-3 text-sm font-semibold text-foreground hover:border-accent/40 hover:bg-accent-muted transition-all duration-200"
             >
               Contact Me
             </button>
@@ -125,26 +125,7 @@ export function Hero() {
             </span>
             <div className="h-px flex-1 max-w-[48px] bg-border" aria-hidden="true" />
             <div className="flex items-center gap-3">
-              {[
-                {
-                  icon: GithubIcon,
-                  label: "GitHub",
-                  id: "hero-github",
-                  href: "https://github.com/omar-elnagar1412",
-                },
-                {
-                  icon: LinkedinIcon,
-                  label: "LinkedIn",
-                  id: "hero-linkedin",
-                  href: "https://www.linkedin.com/in/omar-elnagar1412/",
-                },
-                {
-                  icon: Mail,
-                  label: "Email",
-                  id: "hero-email",
-                  href: "mailto:omaryehiaelnagar@gmail.com",
-                },
-              ].map(({ icon: Icon, label, id, href }) => (
+              {socialLinks.map(({ icon: Icon, label, id, href }) => (
                 <a
                   key={id}
                   id={id}
