@@ -4,18 +4,29 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Send, CheckCircle2 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { sendContactMessageRequest } from "@/service/contact/contact.service";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     setStatus("submitting");
-    setTimeout(() => {
+
+    const response = await sendContactMessageRequest(formData);
+
+    if (response?.success) {
       setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-    }, 1000);
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } else {
+      setStatus("idle");
+    }
   };
 
   return (
@@ -173,7 +184,7 @@ export function Contact() {
                     id="contact-submit"
                     type="submit"
                     disabled={status === "submitting"}
-                    className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90 transition-all duration-200 shadow-md shadow-accent/20 disabled:opacity-50"
+                    className="mt-2 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90 transition-all duration-200 shadow-md shadow-accent/20 disabled:opacity-50"
                   >
                     {status === "submitting" ? (
                       <span>Sending...</span>

@@ -47,11 +47,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
           ? "bg-background/80 backdrop-blur-md border-b border-border shadow-sm"
           : "bg-transparent"
-      }`}
+        }`}
     >
       <div className="section-container">
         <div className="flex h-16 items-center justify-between">
@@ -79,11 +78,10 @@ export function Navbar() {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className={`text-sm transition-colors duration-200 ${
-                    isActive
+                  className={`text-sm transition-colors duration-200 cursor-pointer ${isActive
                       ? "text-accent font-medium"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </button>
@@ -135,11 +133,10 @@ export function Navbar() {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition-colors ${
-                    isActive
+                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition-colors ${isActive
                       ? "text-accent bg-accent-muted font-medium"
                       : "text-muted-foreground hover:text-foreground hover:bg-surface-elevated"
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </button>
