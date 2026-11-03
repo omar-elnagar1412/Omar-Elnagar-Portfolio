@@ -1,20 +1,21 @@
 import { socialLinks } from "@/data/socialLinks";
-
+import { useTranslations } from "next-intl";
 
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const t =useTranslations();
   return (
     <footer className="border-t border-border bg-surface">
       <div className="section-container py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <p className="font-mono text-sm font-bold tracking-tight text-foreground">
-          Omar<span className="text-accent">.</span>
+          {t('74w7KYY97FRwzyE2XvAPt')}<span className="text-accent">.</span>
         </p>
 
         {/* Copyright */}
         <p className="text-xs text-muted-foreground order-last sm:order-none">
-          © {year} Omar Elnagar. All rights reserved.
+          © {year} {t('4L8dG2TrkeRe-IYC24b5d')}
         </p>
 
         {/* Social */}

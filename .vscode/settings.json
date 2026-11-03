@@ -1,0 +1,14 @@
+{
+    "i18n-ally.localesPaths": [
+        "messages",
+        "src/i18n"
+    ],
+    "i18n-ally.keystyle": "nested",
+    "i18n-ally.extract.keygenStrategy": "random",
+  "i18n-ally.translate.engines": [
+    "deepl",
+    "google-cn",
+    "google"
+  ],
+
+}

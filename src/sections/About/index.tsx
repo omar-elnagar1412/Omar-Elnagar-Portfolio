@@ -2,31 +2,33 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, Code2, Globe, Sparkles, Terminal } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const highlights = [
+export function About() {
+const t = useTranslations();
+  const highlights = [
   {
     icon: Code2,
-    title: "Modern Frontend Architecture",
-    description: "Component-driven development using React 19, Next.js App Router, and TypeScript.",
+    title: t('LQtCX2zFfVUBH54q8CPo9'),
+    description: t('gfxpY0JX1fPu1I_SsZ_o1'),
   },
   {
     icon: Globe,
-    title: "Production Scale at Travolic",
-    description: "Built search features & aggregators handling high-volume real-time travel queries.",
+    title: t('zb86bOkwEkNPnk20oj9xa'),
+    description: t('8mCDHiVSYJF_R3WFR8cc4'),
   },
   {
     icon: Sparkles,
-    title: "UI / UX & Accessibility",
-    description: "Crafting fluid animations, responsive layouts, and WCAG-compliant interactions.",
+    title: t('FE7IL3OKoyAhB379BeDUZ'),
+    description: t('44fS7a2TI6Q5IJBxgpUlT'),
   },
   {
     icon: Terminal,
-    title: "Performance Optimization",
-    description: "Laser focus on Core Web Vitals, tree-shaking, code splitting, and Lighthouse scores.",
+    title: t('4ZJ2D1IwjtFPzQrbypOkG'),
+    description: t('6rhU4VoB5R0ka1g5LGfe-'),
   },
 ];
 
-export function About() {
   return (
     <section
       id="about"
@@ -36,35 +38,35 @@ export function About() {
       <div className="section-container">
         {/* Section header */}
         <div className="flex flex-col gap-2">
-          <span className="section-label">01. Overview</span>
-          <h2 className="section-heading">About Me</h2>
+          <span className="section-label">{t('YthGUrnHe14eRxM5OpDvx')}</span>
+          <h2 className="section-heading">{t('gSEMia2tDW-PigTRrCsN9')}</h2>
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left bio column */}
           <div className="lg:col-span-6 flex flex-col gap-6 text-base text-muted-foreground leading-relaxed">
             <p>
-              I am a dedicated <strong className="text-foreground">Frontend Developer</strong> passionate about bridging design and engineering. With deep focus on modern web ecosystems, I specialize in crafting performant, scalable, and delightful user interfaces.
+              {t('g2jRv2iUWit553XH8Afnw')} <strong className="text-foreground">{t('Hof4VYDGGJ72dK7BoGBmz')}</strong> {t('mDNexazkEjZxBEyxMKgVy')}
             </p>
             <p>
-              During my time at <strong className="text-foreground">Travolic</strong>, I helped develop customer-facing flight and hotel search engines, dealing with high-frequency API responses, complex filter pipelines, and dynamic client-side interactions.
+              {t('9PiHj7awkvnSIPwNIcKP4')} <strong className="text-foreground">{t('Qps9jaf7iruTbHiU7FNKb')}</strong>{t('fExiQEVQFMDc5gEmDw1II')}
             </p>
             <p>
-              I take pride in writing clean, well-typed TypeScript code, crafting accessible design systems, and constantly optimizing for speed and maintainability.
+              {t('fSRbeke6eggu-2jiIGR1k')}    
             </p>
 
             <div className="pt-4 border-t border-border/60 flex flex-wrap gap-4 text-sm font-mono text-foreground">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-accent" />
-                <span>TypeScript First</span>
+                <span>{t('dPQVf0_4zFfRw-BaBjAOa')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-accent" />
-                <span>Responsive & Accessible</span>
+                <span>{t('sPF4nhGhbNhTPsSE4VNYg')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-accent" />
-                <span>Clean Architecture</span>
+                <span>{t('Ic31XD3cG8EaoPwV9hSVn')}</span>
               </div>
             </div>
           </div>

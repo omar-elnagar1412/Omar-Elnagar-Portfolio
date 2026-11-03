@@ -1,11 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { projects } from "@/data/projects";
+import { useProjects } from "@/data/projects";
 import { ExternalLink, Sparkles, Check, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
+import { useTranslations } from "next-intl";
 
 export function Projects() {
+  const t = useTranslations();
+  const projects = useProjects();
   const featuredProject = projects.find((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
 
@@ -18,10 +21,10 @@ export function Projects() {
       <div className="section-container">
         {/* Section header */}
         <div className="flex flex-col gap-2">
-          <span className="section-label">04. Portfolio</span>
-          <h2 className="section-heading">Featured Work</h2>
+          <span className="section-label">{t('mP_ATpEISpRufL25f3Iws')}</span>
+          <h2 className="section-heading">{t('KaO511tyqsemcHWDc8zaR')}</h2>
           <p className="text-muted-foreground text-sm max-w-xl mt-1">
-            Real products and frontend solutions built with performance and user experience in mind.
+            {t('AZpapTV9lmqQ1n7CL4DGE')}
           </p>
         </div>
 
@@ -45,10 +48,10 @@ export function Projects() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Featured Production Product
+                    {t('9OIjzva_-IWbBXZW8YL7z')}
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">
-                    Travel Search Engine
+                   {t('9pua8OCUcyIx3Cq6cldDp')}
                   </span>
                 </div>
 
@@ -64,7 +67,7 @@ export function Projects() {
                 {/* Key features */}
                 <div className="space-y-2">
                   <h4 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-                    Highlights & Capabilities
+                   {t('iAddzy31YMX3MzCnkNV2o')}
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {featuredProject.features.map((feature, i) => (
@@ -97,7 +100,7 @@ export function Projects() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground hover:opacity-90 transition-all duration-200 shadow-md shadow-accent/20"
                     >
-                      Visit Live Platform
+                     {t('4orykAW99RmzUMJjoJ-f-')}
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   )}
@@ -109,7 +112,7 @@ export function Projects() {
                       className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground hover:border-accent/40 transition-all duration-200"
                     >
                       <GithubIcon className="h-4 w-4" />
-                      Source Code
+                     {t('4JB-uD97iUJMFOiqSfpnf')}
                     </a>
                   )}
                 </div>
@@ -122,7 +125,7 @@ export function Projects() {
         {otherProjects.length > 0 && (
           <div className="mt-12">
             <h3 className="text-xl font-bold tracking-tight text-foreground mb-6">
-              Other Selected Projects
+             {t('6M_NFcxjxVJqgJ_QykLRZ')}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {otherProjects.map((project, idx) => (

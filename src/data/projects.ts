@@ -1,38 +1,42 @@
 import type { Project } from "@/types";
+import { useTranslations } from "next-intl";
 
-export const projects: Project[] = [
+export function useProjects(): Project[] {
+  const t = useTranslations();
+
+  return [
   {
     id: "travolic",
     slug: "travolic",
-    title: "Travolic",
+    title: t('GJKcPv61K8Te_0VjP-ZnR'),
     shortDescription:
-      "Global travel search platform aggregating flights and hotels from hundreds of providers worldwide.",
+      t('xUIqI8JGX-8Lgbcgw4f2X'),
     description:
-      "Travolic is a full-scale travel search engine serving users globally. The platform aggregates and compares flights, hotels, and travel packages from hundreds of providers in real time. I worked as a Frontend Developer, responsible for building and maintaining the core search experience, filtering systems, and responsive UI that powers the product.",
+      t('166JbR8CoET6QD6m1u9I8'),
     technologies: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "REST APIs",
-      "Framer Motion",
+      t('ibW0pI05jygpWw2OmurTW'),
+      t('z7M49pJxUMPn_ZU2POvSV'),
+      t('0CoKquL1GiMGMvSkFPQzx'),
+      t('rShkYuCHkC8tmlzXsWbCX'),
+      t('k5fQKNXVMk2lRHkwUuy9d'),
+     t('iLfjI_IPpfAxlsd-EZeO-'),
     ],
     features: [
-      "Real-time flight and hotel search with multi-filter sorting across thousands of results",
-      "Responsive, mobile-first UI for all device sizes",
-      "Dynamic pricing display and availability indicators",
-      "Reusable component library for consistency across the platform",
-      "Performance-optimized pages with excellent Core Web Vitals",
+     t('sZIRUx2cWzSB3OEYB47ly'),
+      t('M5ktFAzyR6WXlzoNT1zI2'),
+      t('4AAgRso0Iuf2yIOOhXilq'),
+      t('mqsZRSjBZCGbYjAmOmXVk'),
+      t('1MJPY6ffIDqCfEG7-HTOb'),
     ],
     challenges: [
-      "Handling large datasets from multiple APIs with varying response shapes",
-      "Keeping search results fast and interactive during real-time updates",
-      "Building a component system that scaled across the full product surface",
+      t('41SFGJqIG-gKeaBWUwOA0'),
+     t('LIsQUM_kkKUUnDz9jw2H3'),
+      t('wrzq0zVlWWgr0GvjskFDn'),
     ],
     solutions: [
-      "Data normalization layer to unify inconsistent API responses",
-      "Virtualized lists and debounced filtering for smooth UX with large datasets",
-      "Shared design tokens and component patterns documented across the team",
+      t('-YPFgfScrrc_tzL4nFZ6U'),
+      t('mZ8buH_lwW1zGPivzx371'),
+      t('3AHa88n6ZwsUXhQ2OvBbT'),
     ],
     liveUrl: "https://travolic.com",
     featured: true,
@@ -41,17 +45,17 @@ export const projects: Project[] = [
   {
     id: "project-2",
     slug: "devlinks",
-    title: "DevLinks",
+    title: t('AViysKme0dP2rg5cTGI2r'),
     shortDescription:
-      "A developer-focused link-in-bio tool with drag-and-drop reordering and live preview.",
+      t('0IYMHFcXDpW20ajgq1Mjt'),
     description:
-      "A link management app built for developers to showcase their profiles, projects, and social links from a single shareable page. Features real-time preview, drag-and-drop link ordering, and a clean public profile view.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+     t('3MCqUxBTa2XGGoaeeVHIZ'),
+    technologies: [t('ibW0pI05jygpWw2OmurTW'),  t('0CoKquL1GiMGMvSkFPQzx'), t('rShkYuCHkC8tmlzXsWbCX'), t('iLfjI_IPpfAxlsd-EZeO-')],
     features: [
-      "Drag-and-drop link reordering with smooth animation",
-      "Live preview panel — see changes in real time",
-      "Mobile-first public profile page",
-      "Form validation with accessible error states",
+     t('p-e4O1oJT6FUs9Jp-gy6i'),
+      t('hUhccnDPjZIMStG2bgV-M'),
+     t('Px2HhA8316HO1eEPPE6qc'),
+      t('UzsnbmVVn57Ib9unoJ2Zm'),
     ],
     featured: false,
     accentColor: "#8b5cf6",
@@ -59,25 +63,26 @@ export const projects: Project[] = [
   {
     id: "project-3",
     slug: "weatherly",
-    title: "Weatherly",
+    title: t('N2F9ee5Lib9psreOIJiWk'),
     shortDescription:
-      "A clean weather dashboard with 7-day forecasts, geolocation, and animated weather icons.",
+      t('TPmBmsQz16zG7vfH-Fuga'),
     description:
-      "A modern weather application that provides current conditions and 7-day forecasts using the Open-Meteo API. Features automatic geolocation, city search, and animated weather condition icons.",
+      t('uJDjSIXbhTnZAvZCtJAe0'),
     technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Open-Meteo API",
-      "Framer Motion",
+      t('z7M49pJxUMPn_ZU2POvSV'),
+      t('0CoKquL1GiMGMvSkFPQzx'),
+      t('rShkYuCHkC8tmlzXsWbCX'),
+      t('DOCMh55NQTyMw6b9ZuTfL'),
+     t('iLfjI_IPpfAxlsd-EZeO-'),
     ],
     features: [
-      "Geolocation-based automatic weather detection",
-      "7-day forecast with hourly breakdown",
-      "City search with debounced autocomplete",
-      "Animated weather condition icons",
+      t('vkUP6vzwGf39G-y2bILcv'),
+      t('RrfoKh81zhIWNsVqbu5VC'),
+      t('DO0uxOZzq6iKhu6dUSoT4'),
+     t('1otqt10SzfjXQW63Z5daB'),
     ],
     featured: false,
     accentColor: "#06b6d4",
   },
 ];
+}

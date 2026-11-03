@@ -19,9 +19,9 @@ export interface Experience {
   company: string;
   companyUrl?: string;
   startDate: string;
-  endDate: string | "Present";
+  endDate: string ;
   location: string;
-  type: "Full-time" | "Part-time" | "Freelance" | "Contract";
+  type: string;
   description: string;
   responsibilities: string[];
   technologies: string[];

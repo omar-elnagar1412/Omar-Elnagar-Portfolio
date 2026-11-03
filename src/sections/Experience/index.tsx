@@ -1,10 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { experiences } from "@/data/experience";
+import { Experiences } from "@/data/experience";
 import { Calendar, MapPin, ExternalLink } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function Experience() {
+  const experiences = Experiences();
+  const t = useTranslations();
   return (
     <section
       id="experience"
@@ -14,10 +17,10 @@ export function Experience() {
       <div className="section-container">
         {/* Section header */}
         <div className="flex flex-col gap-2">
-          <span className="section-label">03. Career</span>
-          <h2 className="section-heading">Experience</h2>
+          <span className="section-label">{t('CvZt8JylL71uLkQnHjP_x')}</span>
+          <h2 className="section-heading">{t('nPbfBbZfeCP1UYpcGy21B')}</h2>
           <p className="text-muted-foreground text-sm max-w-xl mt-1">
-            Proven track record of delivering impactful engineering in production environments.
+           {t('inoODSlgh2kiZEZjBvxH1')}
           </p>
         </div>
 
@@ -48,7 +51,7 @@ export function Experience() {
                   <div>
                     <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
                       <span>{exp.role}</span>
-                      <span className="text-accent">@</span>
+                      <span className="text-accent">{t('4TSfIkbgT773ds0QlZ111')}</span>
                       {exp.companyUrl ? (
                         <a
                           href={exp.companyUrl}
@@ -86,7 +89,7 @@ export function Experience() {
 
                 <div className="mt-6">
                   <h4 className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
-                    Key Contributions & Impact
+                   {t('YQXbn9LasufU06_tEpXpE')}
                   </h4>
                   <ul className="flex flex-col gap-2.5 text-sm text-foreground/90">
                     {exp.responsibilities.map((resp, i) => (
