@@ -1,19 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { skills } from "@/data/skills";
+import { useSkills } from "@/data/skills";
 import { Cpu, Layers, Database, Wrench, Gauge, Rocket } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const categoryIcons: Record<string, typeof Cpu> = {
-  "Frontend": Cpu,
-  "Styling & UI": Layers,
-  "State & Data": Database,
-  "Tools & Workflow": Wrench,
-  "Performance & SEO": Gauge,
-  "Deployment": Rocket,
-};
+
 
 export function Skills() {
+  const t = useTranslations();
+  const categoryIcons: Record<string, typeof Cpu> = {
+  [t('JsKv-JqVCL0lvZ3Xl2MBe')]: Cpu,
+  [t('W0vSxwFapkO_rNBj6AX9V')]: Layers,
+  [t('LyfVHKDEUmvO2beAIy_wQ')]: Database,
+  [t('LhgQgIMnILYQqYPYWYdBo')]: Wrench,
+  [t('-b_sgh1JNQwFy2RQHMv9H')]: Gauge,
+  [t('LQEwG3887o5qgmGT06SbH')]: Rocket,
+};
+  const skills = useSkills();
+  
   return (
     <section
       id="skills"
@@ -23,10 +28,10 @@ export function Skills() {
       <div className="section-container">
         {/* Section header */}
         <div className="flex flex-col gap-2">
-          <span className="section-label">02. Stack</span>
-          <h2 className="section-heading">Skills & Technologies</h2>
+          <span className="section-label">{t('hoeVOmL4khYRkFDYVMIPf')}</span>
+          <h2 className="section-heading">{t('6VPxxcfVPLENamS3APWrx')}</h2>
           <p className="text-muted-foreground text-sm max-w-xl mt-1">
-            Carefully curated toolset honed through building real-world, high-traffic web applications.
+          {t('ke88RtDKi7g75nGZo0GMZ')}
           </p>
         </div>
 

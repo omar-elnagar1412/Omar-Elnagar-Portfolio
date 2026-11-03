@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { Mail, Send, CheckCircle2 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { sendContactMessageRequest } from "@/service/contact/contact.service";
+import { useTranslations } from "next-intl";
 
 export function Contact() {
+  const t = useTranslations();
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
@@ -38,10 +40,10 @@ export function Contact() {
       <div className="section-container">
         {/* Section header */}
         <div className="flex flex-col gap-2 text-center max-w-2xl mx-auto">
-          <span className="section-label">05. Connect</span>
-          <h2 className="section-heading">Get In Touch</h2>
+          <span className="section-label">{t('WL2T54ed-iV2T077zkFng')}</span>
+          <h2 className="section-heading">{t('QRcPzhB1SgITDxMcryhdU')}</h2>
           <p className="text-muted-foreground text-base mt-2">
-            Interested in working together or have a question? Feel free to reach out directly or send a message below.
+            {t('9nWJ1Vl8CtUQBJzt3Bo4P')}
           </p>
         </div>
 
@@ -54,7 +56,7 @@ export function Contact() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground text-sm">Direct Email</h3>
+                  <h3 className="font-semibold text-foreground text-sm">{t('aDglrRm1rB7iE0qlqY3xD')}</h3>
                   <a
                     href="mailto:omaryehiaelnagar@gmail.com"
                     className="text-muted-foreground hover:text-accent text-sm transition-colors"
@@ -69,7 +71,7 @@ export function Contact() {
                   <LinkedinIcon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground text-sm">LinkedIn</h3>
+                  <h3 className="font-semibold text-foreground text-sm">{t('rjPYUuM-Pnj47OjYap96T')}</h3>
                   <a
                     href="https://www.linkedin.com/in/omar-elnagar1412/"
                     target="_blank"
@@ -86,7 +88,7 @@ export function Contact() {
                   <GithubIcon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground text-sm">GitHub</h3>
+                  <h3 className="font-semibold text-foreground text-sm">{t('8kyv51DWoVWIFjtP0ZAcp')}</h3>
                   <a
                     href="https://github.com/omar-elnagar1412"
                     target="_blank"
@@ -102,10 +104,10 @@ export function Contact() {
             <div className="rounded-2xl border border-border bg-surface p-6">
               <div className="flex items-center gap-2 text-accent font-semibold text-sm mb-1">
                 <span className="h-2 w-2 rounded-full bg-accent animate-ping" />
-                <span>Open for work</span>
+                <span>{t('NU-1_YoT6Uo4PXEUlS37-')}</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Available for full-time frontend engineering roles and select contract opportunities.
+                {t('xbVROci0pnFWUR9jS_sdn')}
               </p>
             </div>
           </div>
@@ -122,22 +124,22 @@ export function Contact() {
                   <div className="h-12 w-12 rounded-full bg-accent-muted text-accent flex items-center justify-center">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
-                  <h4 className="text-xl font-bold text-foreground">Message Sent!</h4>
+                  <h4 className="text-xl font-bold text-foreground">{t('PUS1CpIaPsF_a1WbbSCYA')}</h4>
                   <p className="text-sm text-muted-foreground max-w-sm">
-                    Thank you for reaching out. I will get back to you as soon as possible.
+                    {t('lk-OYKvL6shNW6pG981x8')}
                   </p>
                   <button
                     onClick={() => setStatus("idle")}
                     className="mt-4 rounded-full border border-border bg-surface-elevated px-5 py-2 text-xs font-semibold text-foreground hover:border-accent/40 transition-all"
                   >
-                    Send another message
+                   {t('1mSehiamIZ6OA5yaIBXxG')}
                   </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                      Your Name
+                      {t('nU3NqT8pkLAn93JH8QkL7')}
                     </label>
                     <input
                       id="contact-name"
@@ -152,7 +154,7 @@ export function Contact() {
 
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                      Your Email
+                     {t('KhsUUkQ7sF1yaI7Rab-aH')}
                     </label>
                     <input
                       id="contact-email"
@@ -167,13 +169,13 @@ export function Contact() {
 
                   <div>
                     <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-                      Message
+                     {t('erjztUKfhCGgNfUJDsOSd')}
                     </label>
                     <textarea
                       id="contact-message"
                       rows={4}
                       required
-                      placeholder="Tell me about your project or inquiry..."
+                      placeholder={t('6TzPT2A9pNAENd0autzpg')}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:ring-1 focus:ring-accent transition-all resize-none"
@@ -187,10 +189,10 @@ export function Contact() {
                     className="mt-2 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:opacity-90 transition-all duration-200 shadow-md shadow-accent/20 disabled:opacity-50"
                   >
                     {status === "submitting" ? (
-                      <span>Sending...</span>
+                      <span>{t('pygNH74wOeW8nsupimSXo')}</span>
                     ) : (
                       <>
-                        <span>Send Message</span>
+                        <span>{t('NT__hcsPpyMCPSCoFNAve')}</span>
                         <Send className="h-4 w-4" />
                       </>
                     )}

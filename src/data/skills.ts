@@ -1,61 +1,65 @@
 import type { SkillCategory } from "@/types";
+import { useTranslations } from "next-intl";
 
-export const skills: SkillCategory[] = [
+export function useSkills(): SkillCategory[] {
+  const t = useTranslations();
+
+  return [
   {
-    category: "Frontend",
+    category:t('ZnL-SMYYKEEjebfv_R77c'),
     items: [
-      { name: "React" },
-      { name: "Next.js" },
-      { name: "TypeScript" },
-      { name: "JavaScript (ES2024+)" },
-      { name: "HTML5 / Semantic HTML" },
+      { name: t('0zUsDO46W7XK-UST1oVz6') },
+      { name: t('vbSxp8Y4VgF6i78KYt-Ni') },
+      { name: t('fA7abJMJ6NLvGraxSwl-H') },
+      { name: t('fZh6SY3iXzqRSA9sQmwIG') },
+      { name: t('gicanGjHeg5AUyjJbfY-u') },
     ],
   },
   {
-    category: "Styling & UI",
+    category: t('zwZ7fqnhbbTMUtcnpCFXV'),
     items: [
-      { name: "Tailwind CSS" },
-      { name: "CSS3 / Custom Properties" },
-      { name: "Framer Motion" },
-      { name: "Responsive Design" },
-      { name: "shadcn/ui" },
+      { name: t('iiBZnorGDc0_acNOHZGd7') },
+      { name: t('ttyAiPkS1s6-7z_G9LgDk') },
+      { name: t('8Oqdf7NFwcriYDIOH09Bz') },
+      { name: t('Y-rMRsc9oTv7xhHFaeyLF') },
+      { name: t('HZ6pkex11ZWOGBDQ1mW2n') },
     ],
   },
   {
-    category: "State & Data",
+    category: t('XLAQJ1uD9qN_6-vQvkPeA'),
     items: [
-      { name: "React Query" },
-      { name: "Zustand" },
-      { name: "REST APIs" },
-      { name: "GraphQL" },
+      { name: t('E3zi2BDlBj9V3FWEPtQd8') },
+      { name: t('SRR18JYy47xtRgtDo-PlO') },
+      { name: t('wtU4vZh8PqGGdFmEdaxZh') },
+      { name: t('uVV03fQaX4ouZFXwyR7L2') },
     ],
   },
   {
-    category: "Tools & Workflow",
+    category: t('MtlLtjUwmujFEA5sUeLjz'),
     items: [
-      { name: "Git / GitHub" },
-      { name: "Vite" },
-      { name: "pnpm" },
-      { name: "ESLint / Prettier" },
-      { name: "VS Code" },
+      { name: t('pVCqNMAtYS0SCXwNIYWIL') },
+      { name: t('hyesmbSwy05V2Xx44YS-X') },
+      { name: t('7nTIisfWiFSngFWOdDilw') },
+      { name: t('1q6z82CVUBxKTdEtz8-vV') },
+      { name: t('tn3gZ_f-gWaOhYAX5kKVm') },
     ],
   },
   {
-    category: "Performance & SEO",
+    category: t('WC94V8tCkRuK_k80Wjsfm'),
     items: [
-      { name: "Core Web Vitals" },
-      { name: "Lighthouse Optimization" },
-      { name: "Lazy Loading" },
-      { name: "Next.js Image Optimization" },
-      { name: "Metadata & Open Graph" },
+      { name: t('7XDLPho8zG05vrjuyopOF') },
+      { name: t('gP6do4qD_VMCiE4z4U5ZV') },
+      { name: t('fqGg8QDIFjBLYyl9d4L0w') },
+      { name: t('4uh_QFnbToiZHMIIeO9YO') },
+      { name: t('sgiWncjelOmrNwHr-pRsA') },
     ],
   },
   {
-    category: "Deployment",
+    category: t('IUivQjWtSVv9UsXKnCF4G'),
     items: [
-      { name: "Vercel" },
-      { name: "Netlify" },
-      { name: "GitHub Actions" },
+      { name: t('y6KewuAeQBKll7nr8SOGD') },
+      { name: t('894j4uvSISVr0abS_SkLM') },
+      { name: t('Yo88RSaX4GHHHhiUqU7TU') },
     ],
   },
-];
+]};

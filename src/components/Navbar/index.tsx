@@ -3,13 +3,15 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { navLinks } from "@/data/navigation";
-
+import { useNavLinks } from "@/data/navigation";
+import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-
+  const t = useTranslations();
+  const navLinks = useNavLinks()
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -45,116 +47,135 @@ export function Navbar() {
     el?.scrollIntoView({ behavior: "smooth" });
   };
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border shadow-sm"
-          : "bg-transparent"
-        }`}
-    >
-      <div className="section-container">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo / Brand */}
+ return (
+  <header
+    className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+      isScrolled
+        ? "border-border bg-background/85 shadow-sm backdrop-blur-md"
+        : "border-transparent bg-transparent"
+    }`}
+  >
+    <div className="section-container">
+      <div className="flex h-16 items-center justify-between gap-3 md:grid md:grid-cols-[1fr_auto_1fr]">
+
+        {/* Logo */}
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("hero")?.scrollIntoView({
+              behavior: "smooth",
+            });
+          }}
+          className="shrink-0 text-lg font-bold tracking-tight text-foreground transition-colors hover:text-accent"
+        >
+          {t("74w7KYY97FRwzyE2XvAPt")}
+          <span className="text-accent">.</span>
+        </a>
+
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center justify-center gap-6 md:flex"
+        >
+          {navLinks.map((link) => {
+            const id = link.href.slice(1);
+            const isActive = activeSection === id;
+
+            return (
+              <button
+                key={link.href}
+                type="button"
+                onClick={() => handleNavClick(link.href)}
+                className={`whitespace-nowrap text-sm transition-colors duration-200 ${
+                  isActive
+                    ? "font-medium text-accent"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right Side Controls */}
+        <div className="flex items-center gap-2 sm:gap-3 md:justify-self-end">
+
+          <LanguageSwitcher />
+
+          <ThemeToggle />
+
+          {/* Hire Me */}
           <a
-            href="#hero"
+            href="#contact"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
+              handleNavClick("#contact");
             }}
-            className="font-mono text-lg font-bold tracking-tight text-foreground hover:text-accent transition-colors"
+            className="hidden items-center gap-2 rounded-full border border-accent/30 bg-accent-muted px-4 py-2 text-sm font-medium text-accent transition-all duration-200 hover:bg-accent hover:text-accent-foreground md:inline-flex"
           >
-            Omar<span className="text-accent">.</span>
+            {t("bK3ckKvX6FWY3MtmFCbGn")}
           </a>
 
-          {/* Desktop nav */}
-          <nav
-            aria-label="Main navigation"
-            className="hidden md:flex items-center gap-7"
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-200 hover:border-accent/50 hover:text-foreground md:hidden"
           >
-            {navLinks.map((link) => {
-              const id = link.href.slice(1);
-              const isActive = activeSection === id;
-              return (
-                <button
-                  key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className={`text-sm transition-colors duration-200 cursor-pointer ${isActive
-                      ? "text-accent font-medium"
-                      : "text-muted-foreground hover:text-foreground"
-                    }`}
-                >
-                  {link.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right side controls */}
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-
-            {/* Hire me CTA */}
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#contact");
-              }}
-              className="hidden md:inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-muted px-4 py-1.5 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-200"
-            >
-              Hire Me
-            </a>
-
-            {/* Mobile hamburger */}
-            <button
-              id="mobile-menu-toggle"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              className="md:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-accent/50 transition-all duration-200"
-            >
-              {isMenuOpen ? <X size={16} /> : <Menu size={16} />}
-            </button>
-          </div>
+            {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
+    </div>
 
-      {/* Mobile menu */}
-      {isMenuOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md">
-          <nav
-            aria-label="Mobile navigation"
-            className="section-container flex flex-col py-4 gap-1"
+    {/* Mobile Navigation */}
+    {isMenuOpen && (
+      <div
+        id="mobile-navigation"
+        className="border-t border-border bg-background/95 backdrop-blur-md md:hidden"
+      >
+        <nav
+          aria-label="Mobile navigation"
+          className="section-container flex flex-col gap-1 py-4"
+        >
+          {navLinks.map((link) => {
+            const id = link.href.slice(1);
+            const isActive = activeSection === id;
+
+            return (
+              <button
+                key={link.href}
+                type="button"
+                onClick={() => handleNavClick(link.href)}
+                className={`w-full rounded-lg px-3 py-2.5 text-start text-sm transition-colors ${
+                  isActive
+                    ? "bg-accent-muted font-medium text-accent"
+                    : "text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
+
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("#contact");
+            }}
+            className="mt-2 w-full rounded-full border border-accent/30 bg-accent-muted px-4 py-2.5 text-center text-sm font-medium text-accent transition-all duration-200 hover:bg-accent hover:text-accent-foreground"
           >
-            {navLinks.map((link) => {
-              const id = link.href.slice(1);
-              const isActive = activeSection === id;
-              return (
-                <button
-                  key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition-colors ${isActive
-                      ? "text-accent bg-accent-muted font-medium"
-                      : "text-muted-foreground hover:text-foreground hover:bg-surface-elevated"
-                    }`}
-                >
-                  {link.label}
-                </button>
-              );
-            })}
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("#contact");
-              }}
-              className="mt-2 w-full text-center rounded-full border border-accent/30 bg-accent-muted px-4 py-2 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-200"
-            >
-              Hire Me
-            </a>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
+            {t("bK3ckKvX6FWY3MtmFCbGn")}
+          </a>
+        </nav>
+      </div>
+    )}
+  </header>
+);
 }
